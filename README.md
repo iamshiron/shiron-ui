@@ -147,6 +147,40 @@ retain Radix defaults; extra entries are ignored. Update the array alongside
 dynamic values. These attributes do not alter Honami styling. Root accessibility
 attributes remain on the root and are not copied to the thumbs.
 
+For visible labels, generate an instance-safe ID with React's `useId` and
+reference it from the thumb (not from the slider root). Keep spoken value text
+in sync with controlled values:
+
+```tsx
+import { useId, useState } from "react";
+import { Label } from "@shiron/ui/components/ui/label";
+import { Slider } from "@shiron/ui/components/ui/slider";
+
+function VolumeSlider() {
+	const labelId = useId();
+	const [volume, setVolume] = useState([50]);
+	return (
+		<>
+			<Label id={labelId}>Volume</Label>
+			<Slider
+				value={volume}
+				onValueChange={setVolume}
+				thumbProps={[
+					{
+						"aria-labelledby": labelId,
+						"aria-valuetext": `${volume[0]} percent`,
+					},
+				]}
+			/>
+		</>
+	);
+}
+```
+
+The demo gallery includes a controlled volume example with matching source.
+Storybook includes Playground, Range, Visible Label, and Disabled examples;
+its `thumbProps` control documents the per-thumb contract.
+
 ### Commands
 
 ```bash
