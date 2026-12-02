@@ -31,7 +31,27 @@ export const Playground: Story = {
 export const Range: Story = {
 	render: (args) => (
 		<div className="w-72">
-			<Slider defaultValue={[25, 75]} {...args} />
+			<Slider
+				defaultValue={[25, 75]}
+				thumbProps={[
+					{ "aria-label": "Minimum value" },
+					{ "aria-label": "Maximum value" },
+				]}
+				{...args}
+			/>
+		</div>
+	),
+};
+
+export const VisibleLabel: Story = {
+	render: (args) => (
+		<div className="w-72">
+			<span id="comparison-wipe-label">Comparison wipe</span>
+			<Slider
+				defaultValue={[50]}
+				thumbProps={[{ "aria-labelledby": "comparison-wipe-label" }]}
+				{...args}
+			/>
 		</div>
 	),
 };
