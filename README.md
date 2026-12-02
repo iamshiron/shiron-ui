@@ -20,23 +20,23 @@ twelve named themes, all driven by one design-token layer. Published as the
 Twelve themes across six accents, each with a light and dark variant. Switch by
 setting `data-theme` on the root, or use the provider-less `useTheme` hook.
 
-| Dark | Light | Accent |
-| --- | --- | --- |
-| Amethyst | Jasper | Purple |
-| Onyx | Opal | Neutral |
-| Sapphire | Aquamarine | Blue |
-| Ruby | Carnelian | Red |
-| Topaz | Amber | Orange |
-| Jade | Peridot | Green |
+| Dark     | Light      | Accent  |
+| -------- | ---------- | ------- |
+| Amethyst | Jasper     | Purple  |
+| Onyx     | Opal       | Neutral |
+| Sapphire | Aquamarine | Blue    |
+| Ruby     | Carnelian  | Red     |
+| Topaz    | Amber      | Orange  |
+| Jade     | Peridot    | Green   |
 
-| | |
-| :---: | :---: |
-| <img src="assets/screenshots/amethyst.png" width="400" alt="Amethyst" /><br>**Amethyst** | <img src="assets/screenshots/jasper.png" width="400" alt="Jasper" /><br>**Jasper** |
+|                                                                                          |                                                                                                |
+| :--------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
+| <img src="assets/screenshots/amethyst.png" width="400" alt="Amethyst" /><br>**Amethyst** |       <img src="assets/screenshots/jasper.png" width="400" alt="Jasper" /><br>**Jasper**       |
 | <img src="assets/screenshots/sapphire.png" width="400" alt="Sapphire" /><br>**Sapphire** | <img src="assets/screenshots/aquamarine.png" width="400" alt="Aquamarine" /><br>**Aquamarine** |
-| <img src="assets/screenshots/ruby.png" width="400" alt="Ruby" /><br>**Ruby** | <img src="assets/screenshots/carnelian.png" width="400" alt="Carnelian" /><br>**Carnelian** |
-| <img src="assets/screenshots/jade.png" width="400" alt="Jade" /><br>**Jade** | <img src="assets/screenshots/peridot.png" width="400" alt="Peridot" /><br>**Peridot** |
-| <img src="assets/screenshots/topaz.png" width="400" alt="Topaz" /><br>**Topaz** | <img src="assets/screenshots/amber.png" width="400" alt="Amber" /><br>**Amber** |
-| <img src="assets/screenshots/onyx.png" width="400" alt="Onyx" /><br>**Onyx** | <img src="assets/screenshots/opal.png" width="400" alt="Opal" /><br>**Opal** |
+|       <img src="assets/screenshots/ruby.png" width="400" alt="Ruby" /><br>**Ruby**       |  <img src="assets/screenshots/carnelian.png" width="400" alt="Carnelian" /><br>**Carnelian**   |
+|       <img src="assets/screenshots/jade.png" width="400" alt="Jade" /><br>**Jade**       |     <img src="assets/screenshots/peridot.png" width="400" alt="Peridot" /><br>**Peridot**      |
+|     <img src="assets/screenshots/topaz.png" width="400" alt="Topaz" /><br>**Topaz**      |        <img src="assets/screenshots/amber.png" width="400" alt="Amber" /><br>**Amber**         |
+|       <img src="assets/screenshots/onyx.png" width="400" alt="Onyx" /><br>**Onyx**       |          <img src="assets/screenshots/opal.png" width="400" alt="Opal" /><br>**Opal**          |
 
 ## Built on
 
@@ -104,7 +104,9 @@ resolve: {
 @source "../../../../packages/ui/src/components";
 
 /* Solar v2 sizes icons from this variable. */
-:root { --solar-size: 0.9rem; }
+:root {
+	--solar-size: 0.9rem;
+}
 ```
 
 **5. Use it:**
@@ -113,7 +115,7 @@ resolve: {
 import { Button } from "@shiron/ui/components/ui/button";
 
 export function Example() {
-  return <Button>Click me</Button>;
+	return <Button>Click me</Button>;
 }
 ```
 
@@ -121,6 +123,65 @@ The [Docs page](https://iamshiron.github.io/shiron-ui/docs) walks through the
 same steps with more detail.
 
 ## Development
+
+### Slider accessibility
+
+`Slider` keeps Radix root props (including `ref`) on the root. Label the
+focusable thumbs with `thumbProps`, in the same order as `value` or
+`defaultValue`:
+
+```tsx
+<Slider
+	value={[wipe]}
+	onValueChange={([next]) => setWipe(next)}
+	min={0}
+	max={100}
+	step={10}
+	thumbProps={[{ "aria-label": "Comparison wipe" }]}
+/>
+```
+
+Each entry accepts `aria-label`, `aria-labelledby` (for a visible label's ID),
+and `aria-valuetext`. Range sliders accept one entry per thumb. Missing entries
+retain Radix defaults; extra entries are ignored. Update the array alongside
+dynamic values. These attributes do not alter Honami styling. Root accessibility
+attributes remain on the root and are not copied to the thumbs.
+
+For visible labels, generate an instance-safe ID with React's `useId` and
+reference it from the thumb (not from the slider root). Keep spoken value text
+in sync with controlled values:
+
+```tsx
+import { useId, useState } from "react";
+import { Label } from "@shiron/ui/components/ui/label";
+import { Slider } from "@shiron/ui/components/ui/slider";
+
+function VolumeSlider() {
+	const labelId = useId();
+	const [volume, setVolume] = useState([50]);
+	return (
+		<>
+			<Label id={labelId}>Volume</Label>
+			<Slider
+				value={volume}
+				onValueChange={setVolume}
+				thumbProps={[
+					{
+						"aria-labelledby": labelId,
+						"aria-valuetext": `${volume[0]} percent`,
+					},
+				]}
+			/>
+		</>
+	);
+}
+```
+
+The demo gallery includes a controlled volume example with matching source.
+Storybook includes Playground, Range, Visible Label, and Disabled examples;
+its `thumbProps` control documents the per-thumb contract.
+
+### Commands
 
 ```bash
 pnpm install

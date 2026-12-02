@@ -5,14 +5,25 @@ import { Slider as SliderPrimitive } from "radix-ui";
 
 import { cn } from "@shiron/ui/lib/utils";
 
+type SliderThumbProps = Pick<
+	React.ComponentProps<typeof SliderPrimitive.Thumb>,
+	"aria-label" | "aria-labelledby" | "aria-valuetext"
+>;
+
+type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
+	/** Accessibility attributes for each thumb, in value order. */
+	thumbProps?: readonly SliderThumbProps[];
+};
+
 function Slider({
 	className,
 	defaultValue,
 	value,
 	min = 0,
 	max = 100,
+	thumbProps,
 	...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
+}: SliderProps) {
 	const values = React.useMemo(
 		() =>
 			Array.isArray(value)
@@ -50,10 +61,11 @@ function Slider({
 					data-slot="slider-thumb"
 					key={index}
 					className="block size-4 shrink-0 rounded-md border border-primary bg-white shadow-sm ring-ring/30 transition-colors select-none hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+					{...thumbProps?.[index]}
 				/>
 			))}
 		</SliderPrimitive.Root>
 	);
 }
 
-export { Slider };
+export { Slider, type SliderProps, type SliderThumbProps };

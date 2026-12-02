@@ -4,6 +4,7 @@ import { Input } from "@shiron/ui/components/ui/input";
 import { Label } from "@shiron/ui/components/ui/label";
 import { Slider } from "@shiron/ui/components/ui/slider";
 import { cn } from "@shiron/ui/lib/utils";
+import { useId, useState } from "react";
 
 /**
  * The minimal essentials — a heading, paragraph, buttons, a slider and a text
@@ -11,6 +12,9 @@ import { cn } from "@shiron/ui/lib/utils";
  * used to capture every theme for the README.
  */
 export function EssentialsShowcase({ className }: { className?: string }) {
+	const volumeLabelId = useId();
+	const emailId = useId();
+	const [volume, setVolume] = useState([62]);
 	return (
 		<div
 			className={cn(
@@ -39,13 +43,24 @@ export function EssentialsShowcase({ className }: { className?: string }) {
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<Label htmlFor="essentials-volume">Volume</Label>
-				<Slider id="essentials-volume" defaultValue={[62]} max={100} step={1} />
+				<Label id={volumeLabelId}>Volume</Label>
+				<Slider
+					value={volume}
+					onValueChange={setVolume}
+					max={100}
+					step={1}
+					thumbProps={[
+						{
+							"aria-labelledby": volumeLabelId,
+							"aria-valuetext": `${volume[0]} percent`,
+						},
+					]}
+				/>
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<Label htmlFor="essentials-email">Email</Label>
-				<Input id="essentials-email" placeholder="you@example.com" />
+				<Label htmlFor={emailId}>Email</Label>
+				<Input id={emailId} placeholder="you@example.com" />
 			</div>
 		</div>
 	);

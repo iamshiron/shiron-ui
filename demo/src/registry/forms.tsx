@@ -47,9 +47,27 @@ import { Slider } from "@shiron/ui/components/ui/slider";
 import { Switch } from "@shiron/ui/components/ui/switch";
 import { Textarea } from "@shiron/ui/components/ui/textarea";
 import { MagnifierLinearIcon } from "@solar-icons/react";
+import { useState } from "react";
 import type { DemoGroup } from "./types";
 
 const frameworks = ["Next.js", "Remix", "Astro", "Nuxt", "SvelteKit"];
+
+function SliderDemo() {
+	const [volume, setVolume] = useState([50]);
+	return (
+		<div className="w-full max-w-sm">
+			<Slider
+				value={volume}
+				onValueChange={setVolume}
+				max={100}
+				step={1}
+				thumbProps={[
+					{ "aria-label": "Volume", "aria-valuetext": `${volume[0]} percent` },
+				]}
+			/>
+		</div>
+	);
+}
 
 export const formsGroup: DemoGroup = {
 	name: "Forms & inputs",
@@ -183,13 +201,28 @@ export const formsGroup: DemoGroup = {
 		{
 			id: "slider",
 			name: "Slider",
-			description: "Pick a value from a continuous range.",
-			render: () => (
-				<div className="w-full max-w-sm">
-					<Slider defaultValue={[50]} max={100} step={1} />
-				</div>
-			),
-			code: () => `<Slider defaultValue={[50]} max={100} step={1} />`,
+			description:
+				"Pick a value from a continuous range. Use thumbProps to give each focusable thumb an aria-label or aria-labelledby and optional aria-valuetext; root labels do not label thumbs.",
+			render: () => <SliderDemo />,
+			code: () => `import { useState } from "react";
+import { Slider } from "@shiron/ui/components/ui/slider";
+
+function SliderDemo() {
+  const [volume, setVolume] = useState([50]);
+  return (
+    <div className="w-full max-w-sm">
+      <Slider
+        value={volume}
+        onValueChange={setVolume}
+        max={100}
+        step={1}
+        thumbProps={[
+          { "aria-label": "Volume", "aria-valuetext": \`\${volume[0]} percent\` },
+        ]}
+      />
+    </div>
+  );
+}`,
 		},
 		{
 			id: "select",
