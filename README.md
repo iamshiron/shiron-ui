@@ -122,6 +122,16 @@ export function Example() {
 The [Docs page](https://iamshiron.github.io/shiron-ui/docs) walks through the
 same steps with more detail.
 
+### Disabled action tooltips
+
+Pass a short `disabledReason` to `Button` to explain why an action is unavailable. The reason is shown on hover or keyboard focus only while disabled; the button remains disabled. Enabled buttons retain their normal DOM.
+
+```tsx
+<Button disabled={!hasChanges} disabledReason="No changes to save.">
+  Save
+</Button>
+```
+
 ## Development
 
 ### Slider accessibility

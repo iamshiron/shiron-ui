@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Button, buttonVariants } from "@shiron/ui/components/ui/button";
 
@@ -22,6 +23,43 @@ describe("buttonVariants", () => {
 });
 
 describe("Button", () => {
+	it("explains a disabled action on keyboard focus without enabling it", async () => {
+		const user = userEvent.setup();
+		const onClick = vi.fn();
+		render(
+			<Button disabled disabledReason="Save changes first." onClick={onClick}>
+				Build
+			</Button>,
+		);
+		await user.tab();
+		expect(await screen.findByRole("tooltip")).toHaveTextContent(
+			"Save changes first.",
+		);
+		expect(screen.getByRole("button", { name: "Build" })).toBeDisabled();
+		await user.keyboard("{Enter}");
+		expect(onClick).not.toHaveBeenCalled();
+	});
+
+	it("explains a disabled action on hover", async () => {
+		const user = userEvent.setup();
+		render(
+			<Button disabled disabledReason="Select a revision.">
+				Render
+			</Button>,
+		);
+		await user.hover(screen.getByRole("group", { name: "Select a revision." }));
+		expect(await screen.findByRole("tooltip")).toHaveTextContent(
+			"Select a revision.",
+		);
+	});
+
+	it("does not wrap an enabled button even when it has a disabled reason", () => {
+		render(<Button disabledReason="Select a revision.">Render</Button>);
+		expect(screen.queryByRole("group")).not.toBeInTheDocument();
+		expect(screen.getByRole("button")).toBeEnabled();
+		expect(screen.getByRole("button")).not.toHaveAttribute("disabledReason");
+	});
+
 	it("exposes slot / variant / size data attributes", () => {
 		render(
 			<Button variant="outline" size="sm">

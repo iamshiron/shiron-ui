@@ -3,6 +3,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 
 import { cn } from "@shiron/ui/lib/utils";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipProvider,
+	TooltipTrigger,
+} from "@shiron/ui/components/ui/tooltip";
 
 const buttonVariants = cva(
 	"group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -46,14 +52,17 @@ function Button({
 	variant = "default",
 	size = "default",
 	asChild = false,
+	disabledReason,
 	...props
 }: React.ComponentProps<"button"> &
 	VariantProps<typeof buttonVariants> & {
 		asChild?: boolean;
+		/** A short explanation shown on hover or keyboard focus while the button is disabled. */
+		disabledReason?: string | null | undefined;
 	}) {
 	const Comp = asChild ? Slot.Root : "button";
 
-	return (
+	const button = (
 		<Comp
 			data-slot="button"
 			data-variant={variant}
@@ -61,6 +70,26 @@ function Button({
 			className={cn(buttonVariants({ variant, size, className }))}
 			{...props}
 		/>
+	);
+	if (!props.disabled || !disabledReason) return button;
+	// Native disabled buttons cannot receive focus or pointer events. The trigger
+	// remains discoverable while the button itself keeps its disabled semantics.
+	return (
+		<TooltipProvider delayDuration={250}>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<span
+						className="inline-flex min-w-0 max-w-full align-middle"
+						tabIndex={0}
+						role="group"
+						aria-label={disabledReason}
+					>
+						{button}
+					</span>
+				</TooltipTrigger>
+				<TooltipContent>{disabledReason}</TooltipContent>
+			</Tooltip>
+		</TooltipProvider>
 	);
 }
 
