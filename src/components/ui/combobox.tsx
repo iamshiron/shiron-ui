@@ -11,7 +11,7 @@ import {
 } from "@shiron/ui/components/ui/input-group";
 import { cn } from "@shiron/ui/lib/utils";
 import { AltArrowDownIcon } from "@solar-icons/react/linear/alt-arrow-down";
-import { CloseCircleIcon } from "@solar-icons/react/linear/close-circle";
+import { CloseIcon } from "@solar-icons/react/linear/close";
 import * as React from "react";
 
 const Combobox = ComboboxPrimitive.Root;
@@ -45,7 +45,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
 			className={cn(className)}
 			{...props}
 		>
-			<CloseCircleIcon className="pointer-events-none" />
+			<CloseIcon className="pointer-events-none" />
 		</ComboboxPrimitive.Clear>
 	);
 }
@@ -259,7 +259,7 @@ function ComboboxChip({
 					className="-ml-1 opacity-50 hover:opacity-100"
 					data-slot="combobox-chip-remove"
 				>
-					<CloseCircleIcon className="pointer-events-none" />
+					<CloseIcon className="pointer-events-none" />
 				</ComboboxPrimitive.ChipRemove>
 			)}
 		</ComboboxPrimitive.Chip>
