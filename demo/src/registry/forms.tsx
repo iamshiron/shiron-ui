@@ -27,6 +27,10 @@ import {
 } from "@shiron/ui/components/ui/input-otp";
 import { Label } from "@shiron/ui/components/ui/label";
 import {
+	QuantityField,
+	TextField,
+} from "@shiron/ui/components/ui/labeled-field";
+import {
 	NativeSelect,
 	NativeSelectOption,
 } from "@shiron/ui/components/ui/native-select";
@@ -51,6 +55,23 @@ import { useState } from "react";
 import type { DemoGroup } from "./types";
 
 const frameworks = ["Next.js", "Remix", "Astro", "Nuxt", "SvelteKit"];
+
+function LabeledFieldDemo() {
+	const [name, setName] = useState("");
+	const [mass, setMass] = useState("1000");
+	return (
+		<div className="flex w-full max-w-sm flex-col gap-4">
+			<TextField label="Name" value={name} onChange={setName} />
+			<QuantityField
+				label="Mass"
+				unit="g"
+				description="Net weight without the spool."
+				value={mass}
+				onChange={setMass}
+			/>
+		</div>
+	);
+}
 
 function SliderDemo() {
 	const [volume, setVolume] = useState([50]);
@@ -140,6 +161,20 @@ export const formsGroup: DemoGroup = {
   <Input id="username" placeholder="shiron" />
   <FieldDescription>This is your public display name.</FieldDescription>
 </Field>`,
+		},
+		{
+			id: "labeled-field",
+			name: "Labeled field",
+			description: "A complete field from a label, value and change handler.",
+			render: () => <LabeledFieldDemo />,
+			code: () => `<TextField label="Name" value={name} onChange={setName} />
+<QuantityField
+  label="Mass"
+  unit="g"
+  description="Net weight without the spool."
+  value={mass}
+  onChange={setMass}
+/>`,
 		},
 		{
 			id: "checkbox",

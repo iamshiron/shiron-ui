@@ -132,6 +132,14 @@ Pass a short `disabledReason` to `Button` to explain why an action is unavailabl
 </Button>
 ```
 
+### Labeled fields
+
+`TextField` and `QuantityField` build a complete `Field` from a label, a string value and a change handler. `QuantityField` adds a unit and defaults to a non-negative number; its value stays raw text so partial entries survive until you parse it. Both accept `description`, `labelHidden` and the same `disabledReason` as `Button`. Wrap other controls in `LabeledField`, which passes the generated `id` and description `id` to its child function.
+
+```tsx
+<QuantityField label="Mass" unit="g" value={mass} onChange={setMass} />
+```
+
 ## Development
 
 ### Slider accessibility
